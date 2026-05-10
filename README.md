@@ -23,6 +23,8 @@
 
 Cytopia is a free, open source retro pixel-art city building game with a big focus on mods. It utilizes a custom isometric rendering engine based on SDL2.
 
+This project is used for a Cursor x Linear demo.
+
 #### Current Key Features:
 - Custom UI System
 - SDL2 based rendering engine written in C++
