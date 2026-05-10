@@ -177,6 +177,15 @@ bool mainMenu()
         startGame = false;
         mainMenuLoop = false;
       }
+      ui::PopFont();
+
+      constexpr const char *helperText = "Start a new city, load an existing city, or open settings from the pause menu.";
+      const ImVec2 helperTextSize = ui::CalcTextSize(helperText);
+      const ImVec2 helperTextPos(screenWidth / 2 - helperTextSize.x / 2, buttonPos.y + buttonSize.y + buttonInterval);
+      ui::SetCursorPos(helperTextPos);
+      ui::PushStyleColor(ImGuiCol_Text, ImVec4(1.f, 1.f, 1.f, 0.75f));
+      ui::TextUnformatted(helperText);
+      ui::PopStyleColor();
 
       constexpr int xOffset = 5, btnSize = 32;
       ImVec2 leftBottom(xOffset, screenHeight - btnSize - xOffset * 2);
@@ -193,7 +202,6 @@ bool mainMenu()
         OSystem::openDir("https://github.com/CytopiaTeam/Cytopia/issues/new");
       }
 
-      ui::PopFont();
       ui::PopStyleVar(1);
     }
 
